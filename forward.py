@@ -8,6 +8,7 @@ from telethon.errors import FloodWaitError
 FOLDER=int(os.environ.get("FOLDER_ID","28")); DEST=int(os.environ["DEST_ID"])
 st=json.load(open("state.json")) if os.path.exists("state.json") else {}
 with TelegramClient(StringSession(os.environ["TG_SESSION"]),int(os.environ["TG_API_ID"]),os.environ["TG_API_HASH"]) as c:
+    c.get_dialogs()
     f=[x for x in c(GetDialogFiltersRequest()).filters if getattr(x,"id",None)==FOLDER][0]
     chats=[get_peer_id(p) for p in f.include_peers]; chats=[x for x in chats if x!=DEST]
     for ch in chats:
